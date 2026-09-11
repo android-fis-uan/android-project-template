@@ -9,7 +9,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('pubspec.yaml') != '' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -27,13 +26,16 @@ jobs:
           channel: 'stable'
 
       - name: Install dependencies
+        if: ${{ hashFiles('pubspec.yaml') != '' }}
         run: flutter pub get
 
       - name: Build Android APK
+        if: ${{ hashFiles('pubspec.yaml') != '' }}
         run: flutter build apk --debug
 
       # Upload the APK so the next job can access it
       - name: Upload APK Artifact
+        if: ${{ hashFiles('build/app/outputs/flutter-apk/app-debug.apk') != '' }}
         uses: actions/upload-artifact@v7
         with:
           name: app-debug.apk
