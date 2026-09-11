@@ -10,4 +10,4 @@ Autor(es): Nombre del estudiante
 - [Funcionalidades de la aplicación](docs/funcionalidades.md)
 - [Diseño de la interfaz de usuario](docs/ui.md)
 
-p1.0.1
+p1.0.2
