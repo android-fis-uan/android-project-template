@@ -18,18 +18,13 @@ Una vez suba el código de su proyecto de Android el workflow de integración co
 
 ## Integración continua
 
-Este proyecto ya tiene habilitados dos workflows de integración continua para compilar y probar de forma automática su aplicación:
+Este proyecto ya tiene habilitados distintos workflows de integración continua para compilar y probar de forma automática su aplicación. Puede borrar los flujos de trabajo que no necesite y dejar solo el que aplica a la tecnología que esta usando.
 
-1. [android.yml](.github/workflows/android.yml): este flujo de trabajo compila su app, guarda la version del APK generado, y lo envía a Firebase Test Lab para que se pruebe de forma automática. 
+1. [android.yml](.github/workflows/android.yml): este flujo de trabajo compila su app desarrollada con Kotlin, guarda la version del APK generado, y lo envía a Firebase Test Lab para que se pruebe de forma automática.
 
-1. [unity.yml](.github/workflows/unity.yml): este flujo de trabajo compila una app generada con Unity, guarda la version del APK generado, y lo envía a FIrebase Test Lab para que se pruebe de forma automática. Este flujo de trabajo esta comentado por defecto. Si va a construir una aplicación con Unity deberá ejecutar este workflow manualmente desde el menu de Actions en su repositorio, y/o habilitar este workflow y deshabilitar el de Android Studio comentando/descomentando las siguientes lineas al inicio de los archivo YAML de cada workflow (para comentar use el símbolo `#`):
+1. [flutter.yml](.github/workflows/flutter.yml): este flujo de trabajo compila su app desarrollada con Flutter, guarda la version del APK generado, y lo envía a Firebase Test Lab para que se pruebe de forma automática.
 
-   ```yaml
-   push:
-     branches: [ "main" ]
-   pull_request:
-     branches: [ "main" ]
-   ```
+1. [unity.yml](.github/workflows/unity.yml): este flujo de trabajo compila una app generada con Unity, guarda la version del APK generado, y lo envía a FIrebase Test Lab para que se pruebe de forma automática.
 
    Este flujo requiere que se configuren tres secrets en su repositorio para funcionar. Estos secrets tienen la información de su licencia de Unity para poder compilar el proyecto. Esta información es privada.
 
