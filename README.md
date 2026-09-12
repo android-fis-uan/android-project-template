@@ -1,5 +1,8 @@
 # Nombre de la aplicación
 
+> [!IMPORTANT]
+> Actualice los datos de este archivo con la información de su proyecto.
+
 Reemplace este texto con una descripción de su aplicación. Revise el archivo [HELP.md](HELP.md) donde hay mas información sobre como usar esta plantilla.
 
 Autor(es): Nombre del estudiante

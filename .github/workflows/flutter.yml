@@ -44,6 +44,17 @@ jobs:
     needs: build
     if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' && !startsWith(github.head_ref, 'dependabot/') && !startsWith(github.ref, 'refs/heads/dependabot/') }}
     steps:
+      - name: Check for Firebase Credentials
+        id: secret-check
+        run: |
+          if [ -z "\${{ secrets.GCP_FIREBASE_CREDENTIALS }}" ]; then
+            echo "⚠️ GCP_FIREBASE_CREDENTIALS secret is not available (likely a fork)."
+            echo "⏩ Breaking job early to avoid failures."
+            echo "should_skip=true" >> \$GITHUB_OUTPUT
+          else
+            echo "🚀 GCP_FIREBASE_CREDENTIALS secret found."
+            echo "should_skip=false" >> \$GITHUB_OUTPUT
+          fi
       # Download the APK uploaded in the previous job
       - name: Download APK Artifact
         uses: actions/download-artifact@v7

@@ -13,6 +13,17 @@ jobs:
       uses: actions/checkout@v7
       with:
         lfs: true
+    - name: Check for Firebase Credentials
+      id: secret-check
+      run: |
+        if [ -z "\${{ secrets.UNITY_LICENSE }}" ]; then
+          echo "⚠️ UNITY_LICENSE secret is not available."
+          echo "⏩ Breaking job early to avoid failures."
+          echo "should_skip=true" >> \$GITHUB_OUTPUT
+        else
+          echo "🚀 UNITY_LICENSE secret found."
+          echo "should_skip=false" >> \$GITHUB_OUTPUT
+        fi
     - uses: actions/cache@v3
       with:
         path: Library
@@ -35,6 +46,17 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+    - name: Check for Firebase Credentials
+      id: secret-check
+      run: |
+        if [ -z "\${{ secrets.GCP_FIREBASE_CREDENTIALS }}" ]; then
+          echo "⚠️ GCP_FIREBASE_CREDENTIALS secret is not available (likely a fork)."
+          echo "⏩ Breaking job early to avoid failures."
+          echo "should_skip=true" >> \$GITHUB_OUTPUT
+        else
+          echo "🚀 GCP_FIREBASE_CREDENTIALS secret found."
+          echo "should_skip=false" >> \$GITHUB_OUTPUT
+        fi
     - name: Download APK
       uses: actions/download-artifact@v7
       with:
