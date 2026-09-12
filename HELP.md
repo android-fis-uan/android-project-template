@@ -63,7 +63,8 @@ Para configurar esta tarea siga los siguientes pasos:
 
 Luego de hacer esto la tarea de Firebase Test Lab disponible en cualquier de los dos workflows comenzara a funcionar.
 
-> [!CAUTION] **Seguridad**
+> [!CAUTION]
+> **Seguridad**
 >
 > Tenga en cuenta las siguientes recomendaciones de seguridad:
 >
